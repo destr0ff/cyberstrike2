@@ -1,1 +1,44 @@
-
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CyberStrike — Team Arena</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div id="game"></div>
+  <div id="hud" class="hidden">
+    <div class="topbar">
+      <div class="team blue">CT <b id="ctScore">0</b></div>
+      <div class="round">РАУНД <b id="round">1</b><span id="timer">03:00</span></div>
+      <div class="team orange"><b id="tScore">0</b> T</div>
+    </div>
+    <div class="crosshair"><i></i><b></b><i></i><em></em></div>
+    <div class="bottom">
+      <div class="health"><span>HP</span><strong id="hp">100</strong><div><i id="hpbar"></i></div></div>
+      <div class="teamtag" id="teamtag">CT</div>
+      <div class="hint">WASD — движение · Мышь — обзор · ЛКМ / ПРОБЕЛ — выстрел · SHIFT — бег</div>
+    </div>
+    <div id="feed"></div>
+    <div id="roster"></div>
+    <div id="notice"></div>
+    <div id="dead" class="hidden"><h2>ВЫ ВЫБЫЛИ</h2><p>Ожидайте следующий раунд</p><button id="respawn">Возродиться</button></div>
+    <div id="roundBanner" class="hidden"></div>
+  </div>
+  <section id="joinScreen" class="overlay">
+    <div class="panel">
+      <div class="eyebrow">ONLINE TACTICAL ARENA</div>
+      <h1>CYBER<span>STRIKE</span></h1>
+      <p class="sub">Командная арена · 7 на 7 · Играй прямо в браузере</p>
+      <label>ИМЯ ИГРОКА<input id="nickname" maxlength="18" value="Player"></label>
+      <label>КОМАНДА<select id="team"><option value="auto">Автоматически</option><option value="CT">CT — синие</option><option value="T">T — оранжевые</option></select></label>
+      <button id="join">ВОЙТИ В МАТЧ</button>
+      <p class="small">После входа нажми на игровое поле, чтобы захватить мышь.</p>
+      <div id="joinError"></div>
+    </div>
+  </section>
+  <script src="/socket.io/socket.io.js"></script>
+  <script type="module" src="/game.js"></script>
+</body>
+</html>
